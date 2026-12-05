@@ -15,6 +15,8 @@
 
 同源技能：[web-liquid-glass-skill](https://github.com/Tiontec/web-liquid-glass-skill)（网页版）、[lucida-wave-skill](https://github.com/Tiontec/lucida-wave-skill)（波浪转场）。
 
+原始 zip 直接下载：[liquid-glass-多种方案-skill-.zip](liquid-glass-多种方案-skill-.zip)（方案二 · Compose 源码包）· [liquid-glass-skill.zip](liquid-glass-skill.zip)（方案一 · 自研 GLES）——点开按 Download 即可。
+
 ## 文件结构
 
 ```
