@@ -1,5 +1,7 @@
 # 安卓 App 用的液态玻璃（Liquid Glass）实现技能包
 
+> 📦 **全部打包下载**：见右侧 [Releases（出版）](https://github.com/Tiontec/android-liquid-glass-skill/releases/tag/v2.0.0)——源码 zip、演示 APK、演示视频都在那里。
+
 一套给 **AI 助手 / 开发者** 用的可复用技能包（Skill Pack）：在**安卓 App** 里实现 Apple 风格的「液态玻璃」效果——**边缘折射 + 内发光 + 轻度模糊**的玻璃质感按钮、卡片、FAB、浮窗。
 
 > 它不是简单的毛玻璃（高斯模糊）。核心是**基于有向距离场（SDF）的折射采样**：玻璃边缘把背后的内容放大、弯曲，形成透镜感；`circleMap(t) = 1 - sqrt(1 - t²)` 是那道标志性的圆形滚降曲线。
