@@ -17,6 +17,8 @@
 
 原始 zip 直接下载：[liquid-glass-多种方案-skill-.zip](liquid-glass-多种方案-skill-.zip)（方案二 · Compose 源码包）· [liquid-glass-skill.zip](liquid-glass-skill.zip)（方案一 · 自研 GLES）——点开按 Download 即可。
 
+原始 zip 直接下载：[liquid-glass-多种方案-skill-.zip](liquid-glass-多种方案-skill-.zip)（方案二 · Compose 源码包）· [liquid-glass-skill.zip](liquid-glass-skill.zip)（方案一 · 自研 GLES）· [liquid-glass-android-skill-2.0.0.zip](liquid-glass-android-skill-2.0.0.zip)（演示 App 源码包）——点开按 Download 即可。
+
 ## 文件结构
 
 ```
@@ -37,6 +39,30 @@
         ├── haze/                         # haze / haze-materials / haze-glass：毛玻璃与材质
         └── Shapes/                       # 平滑圆角形状库
 ```
+
+## 可直接运行的演示 App（v2.0.0 · 全玻璃 UI）
+
+一个**已经构建好、真机验证过**的安卓液态玻璃演示（shader 逐字取自 backdrop 库，AGSL/RuntimeShader，纯 Java）。**v2.0.0：全部 UI 都是液态玻璃**——底部控制面板、滑杆（玻璃轨道 + 玻璃珠）、开关（玻璃旋钮）、重置按钮，与演示卡片共用同一套折射 shader。
+
+**看效果**：▶️ [无声演示视频](videos/液态玻璃-2.0.0-演示.mp4)（GitHub 点开即播）
+
+**直接安装**：[com.kyant.demo.liquidglass.apk](com.kyant.demo.liquidglass.apk)（debug 签名，允许未知来源后直接装）
+
+**整包下载**：[liquid-glass-android-skill-2.0.0.zip](liquid-glass-android-skill-2.0.0.zip) · 源码在 [android-skill-2.0.0/](android-skill-2.0.0/)
+
+包里有什么：
+
+| 路径 | 内容 |
+|---|---|
+| `app/` | 完整可构建工程：4 个 Java 源码 + Manifest + res + `build.sh` + debug.keystore（密码 android/android） |
+| `app/…/GlassShaders.java` | AGSL 字符串常量（原版 shader：SDF、折射、色散、高光） |
+| `app/…/GlassDemoView.java` | 渲染 + 全玻璃 UI（面板/滑杆/开关/按钮、命中测试、交互） |
+| `app/…/BackdropPainter.java` | 背景画师：渐变/条纹/棋盘/彩色圆/亮线/大字 |
+| `shaders/*.agsl` | 4 个 AGSL shader 纯文本（可读版） |
+| `references/design-decisions.md` | ★ 全部设计决策：坐标契约、负值约定、shader 生命周期、降级策略 |
+| `references/build-no-gradle.md` | 无 Gradle 构建流水线（aapt2 → javac → D8 → zipalign → apksigner）+ 依赖镜像实录 |
+
+三种用法：**A. 嵌进现有 App**（只需 `GlassShaders.java` + 玻璃绘制逻辑，要求 Android 13+，低版本自动降级半透明）；**B. 重打 APK**（`cd app && bash build.sh`，手机本地就能编）；**C. 改观感**（参数集中在 `GlassDemoView` 与面板，默认值 = 库内 `LiquidButton` 的 `lens(12dp, 24dp)`）。
 
 ## 使用方法
 
